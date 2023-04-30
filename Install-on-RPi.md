@@ -1,28 +1,42 @@
+# x86 System
+You can refer to [this wiki](https://github.com/tomyummmm/Gen2-UHF-RFID-Reader/wiki) for a more detailed x86 setup. The rest of this page will focus on the setup of Raspberry Pi 4B.
+
 # RPi System
 Both Ubuntu 20.04(No GUI) and Raspberry Pi Os with Desktop(Feb 2023) have been tested.
 
 # Preparation
-Download the prerequisites using the build-script in the repo.
-First give it permissions to run
-`chmod a+x ./build-script`'
-and then enter
+First, grant the build-script provided in the repo permission
+
+`chmod a+x ./build-script`
+
+and then run
+
 `./build-script prereqs`
 
-If there is an error while installing, you may want to install it manually following [Mannual Prereq](#Mannual Prereq)
+This will automatically install the prerequisites.
+
+If there is an error while installing, you may want to install it manually following [these instructions](#Mannual)
 
 # Setting environment variables
 ## Python site packages
 `echo 'export PYTHONPATH=/usr/local/lib/python3/dist-packages:/usr/local/lib/python3/site-packages:$PYTHONPATH' >> ~/.bashrc`
+
 `echo 'export PYTHONPATH=/usr/local/lib/python3/dist-packages:/usr/local/lib/python3/site-packages:$PYTHONPATH' >> ~/.profile`
+
 ## LD library
 `echo 'export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH' >> ~/.bashrc`
+
 `echo 'export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH' >> ~/.profile`
+
 ## Source them
 `source ~/.bashrc`
+
 `source ~/.profile`
+## Restart
+**Restart to take effect.**
 
 # GNU Radio and UHD
-Note that the installation order matters. GNURadio will check for UHD during installation.
+Note that the installation **order matters**. GNURadio will check for UHD during installation.
 
 1. Install UHD ``` sudo apt install libuhd-dev uhd-host```
 2. Install GNURadio 3.8.x 
@@ -34,6 +48,7 @@ Note that the installation order matters. GNURadio will check for UHD during ins
 
 # Download FPGA Images
 Download using ```uhd_images_downloader```
+
 Or by running ```sudo /usr/local/lib/uhd/utils/uhd_images_downloader.py```. The path to /uhd might vary.
 
 # Apply UDEV Rules
@@ -57,7 +72,7 @@ cmake ..
 sudo make install
  ```
 
-# Mannual Prereq
+# Mannual
 This section is for manual installation of prerequisites, you do not have to follow this section if the above instructions work fine.
 
 ```
